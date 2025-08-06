@@ -70,16 +70,16 @@ export default function Contact() {
 
     emailjs.sendForm(serviceID, templateID, e.target, userID)
       .then((result) => {
-          console.log(result.text);
-          setFormStatus('success');
-          setFormData({ name: '', email: '', message: '', recruiter: false });
-          recaptchaRef.current.reset();
-          e.target.reset(); // Reset file input
-          setTimeout(() => setFormStatus(''), 5000);
+        console.log(result.text);
+        setFormStatus('success');
+        setFormData({ name: '', email: '', message: '', recruiter: false });
+        recaptchaRef.current.reset();
+        e.target.reset(); // Reset file input
+        setTimeout(() => setFormStatus(''), 5000);
       }, (error) => {
-          console.log(error.text);
-          setFormStatus('error');
-          setTimeout(() => setFormStatus(''), 5000);
+        console.log(error.text);
+        setFormStatus('error');
+        setTimeout(() => setFormStatus(''), 5000);
       });
   };
 
@@ -92,7 +92,7 @@ export default function Contact() {
             <p>Phone: +1 (321) 352 0116</p>
             <p>Email: hello@carlosjunod.me</p>
           </div>
-          <a href="/resume.pdf" download className={styles.resumeButton}>
+          <a href="/resume-carlos-junod-full-stack-developer.pdf" download className={styles.resumeButton}>
             Download Resume
           </a>
         </div>
