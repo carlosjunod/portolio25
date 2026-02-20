@@ -3,7 +3,7 @@ import Head from 'next/head';
 import { FullPageScroller } from '@carlosjunod/react-full-page-scroller';
 import ParticleBackground from '../components/ParticleBackground';
 import Hero from '../components/Hero';
-import ExperienceCarousel from '../components/ExperienceCarousel';
+import ExperienceCarouselWithData from '../components/ExperienceCarousel/ExperienceCarouselWithData';
 import Contact from '../components/Contact';
 
 // A simple wrapper for a page section
@@ -78,13 +78,13 @@ export default function Home() {
       {isDesktop ? (
         <FullPageScroller>
           <Section isHero={true}><Hero /></Section>
-          <Section><ExperienceCarousel /></Section>
+          <Section><ExperienceCarouselWithData /></Section>
           <Section><Contact /></Section>
         </FullPageScroller>
       ) : (
         <main>
           <Section isHero={true}><Hero /></Section>
-          <Section><ExperienceCarousel /></Section>
+          <Section><ExperienceCarouselWithData /></Section>
           <Section><Contact /></Section>
         </main>
       )}
