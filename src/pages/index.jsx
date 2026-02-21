@@ -24,6 +24,7 @@ const Section = ({ children, isHero = false }) => (
 
 export default function Home() {
   const [isDesktop, setIsDesktop] = useState(false);
+  const [currentPage, setCurrentPage] = useState(0);
 
   useEffect(() => {
     // Ensure window is defined (for SSR)
@@ -73,10 +74,10 @@ export default function Home() {
           }}
         />
       </Head>
-      <ParticleBackground />
+      <ParticleBackground currentPage={currentPage} isMobile={!isDesktop} />
 
       {isDesktop ? (
-        <FullPageScroller>
+        <FullPageScroller onScrollEnd={(i) => setCurrentPage(i)}>
           <Section isHero={true}><Hero /></Section>
           <Section><ExperienceCarouselWithData /></Section>
           <Section><Contact /></Section>
