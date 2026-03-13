@@ -1,6 +1,5 @@
 import React from 'react';
 import styles from './ExperienceCarousel.module.css';
-import { colors, spacing, typography } from './designTokens';
 
 interface CardBodyProps {
   responsibilities: string[];
@@ -10,20 +9,11 @@ const CardBody: React.FC<CardBodyProps> = ({ responsibilities }) => (
   <ul role="list" className={styles.cardBody}>
     {responsibilities.map((item, idx) => (
       <li key={idx} role="listitem" tabIndex={0} className={styles.listItem}>
-        <svg width={24} height={24} fill={colors.bullet} aria-hidden="true" className={styles.bulletIcon}>
-          <circle cx={12} cy={12} r={6} />
+        <svg width={12} height={12} aria-hidden="true" className={styles.bulletIcon}>
+          <circle cx={6} cy={6} r={2} fill="#38bdf8" />
+          <circle cx={6} cy={6} r={4.5} fill="none" stroke="#38bdf8" strokeWidth={0.5} opacity={0.25} />
         </svg>
-        <p
-          className={styles.itemText}
-          style={{
-            fontSize: typography.body.fontSize,
-            fontWeight: typography.body.fontWeight,
-            color: colors.textBody,
-            lineHeight: typography.body.lineHeight,
-          }}
-        >
-          {item}
-        </p>
+        <p className={styles.itemText}>{item}</p>
       </li>
     ))}
   </ul>

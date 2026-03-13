@@ -35,13 +35,19 @@ const ExperienceCard = React.forwardRef<HTMLDivElement, ExperienceCardProps>(
       'Styled-components': 'fab fa-css3-alt',
       'Micro-frontends': null,
       WordPress: 'fab fa-wordpress',
-      Ionic: 'fab fa-ionic',
+      Ionic: null,
       'UX Design': null,
-      Storybook: 'fab fa-storybook',
+      Storybook: null,
       Tech: null,
     };
+
     return (
-      <article role="group" className={`${styles.card} ${isOpen ? styles.cardOpen : ''}`} ref={ref as React.Ref<HTMLDivElement>}>
+      <article
+        role="group"
+        className={`${styles.card} ${isOpen ? styles.cardOpen : ''}`}
+        ref={ref as React.Ref<HTMLDivElement>}
+      >
+        {/* Collapsed header — always visible */}
         <div className={styles.cardHeaderContainer} onClick={onToggle}>
           <CardHeader
             companyLogo={companyLogo}
@@ -53,9 +59,11 @@ const ExperienceCard = React.forwardRef<HTMLDivElement, ExperienceCardProps>(
           />
           <span className={`${styles.chevron} ${isOpen ? styles.open : ''}`}>&#9660;</span>
         </div>
+
+        {/* Expandable detail panel */}
         <div className={styles.collapsibleSection}>
           {isOpen && (
-            <>
+            <div className={styles.cardInner}>
               <CardBody responsibilities={responsibilities} />
               <div className={styles.techIcons}>
                 {technologies.map((tech, idx) => {
@@ -67,7 +75,7 @@ const ExperienceCard = React.forwardRef<HTMLDivElement, ExperienceCardProps>(
                   );
                 })}
               </div>
-            </>
+            </div>
           )}
         </div>
       </article>

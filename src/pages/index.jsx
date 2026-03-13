@@ -3,7 +3,7 @@ import Head from 'next/head';
 import { FullPageScroller } from '@carlosjunod/react-full-page-scroller';
 import ParticleBackground from '../components/ParticleBackground';
 import Hero from '../components/Hero';
-import ExperienceCarousel from '../components/ExperienceCarousel';
+import ExperienceCarouselWithData from '../components/ExperienceCarousel/ExperienceCarouselWithData';
 import Contact from '../components/Contact';
 
 // A simple wrapper for a page section
@@ -13,12 +13,24 @@ const Section = ({ children, isHero = false }) => (
     alignItems: 'center',
     justifyContent: 'center',
     width: '100vw',
-    minHeight: '100vh', // Use minHeight for mobile to allow content to expand
+    minHeight: '100vh',
     position: 'relative',
-    padding: '2rem 0', // Add some padding for mobile
+    padding: '2rem 0',
     pointerEvents: isHero ? 'none' : 'auto',
   }}>
-    {children}
+    {/* Scrim overlay — dims particles behind content sections for readability */}
+    {!isHero && (
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        background: 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(10, 15, 28, 0.75) 0%, rgba(10, 15, 28, 0.4) 60%, transparent 100%)',
+        pointerEvents: 'none',
+        zIndex: 0,
+      }} />
+    )}
+    <div style={{ position: 'relative', zIndex: 1, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      {children}
+    </div>
   </div>
 );
 
@@ -78,13 +90,13 @@ export default function Home() {
       {isDesktop ? (
         <FullPageScroller>
           <Section isHero={true}><Hero /></Section>
-          <Section><ExperienceCarousel /></Section>
+          <Section><ExperienceCarouselWithData /></Section>
           <Section><Contact /></Section>
         </FullPageScroller>
       ) : (
         <main>
           <Section isHero={true}><Hero /></Section>
-          <Section><ExperienceCarousel /></Section>
+          <Section><ExperienceCarouselWithData /></Section>
           <Section><Contact /></Section>
         </main>
       )}

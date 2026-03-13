@@ -1,184 +1,269 @@
+/* ═══════════════════════════════════════════════
+   WORK EXPERIENCE — Mission Control Timeline
+   ═══════════════════════════════════════════════ */
+
 .container {
   position: relative;
   outline: none;
-  width: 70vw;
-  margin: 0 auto;
-  border-radius: 16px;
-  padding: 24px 12px;
-}
-
-/* Section title above the cards */
-.sectionTitle {
-  font-size: 36px;
-  font-weight: 800;
-  color: #F3F4F6;
-  text-align: center;
-  margin: 32px 0;
-  padding: 0;
-}
-
-/* Masonry layout via CSS columns (3 columns desktop, 1 on mobile) */
-.cardsContainer {
-  column-count: 3;
-  column-gap: 80px;
-}
-
-@media (max-width: 1023px) {
-  .cardsContainer {
-    column-count: 1;
-    column-gap: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .container {
-    width: 100%;
-    padding: 24px 16px; /* Added horizontal padding */
-    box-sizing: border-box; /* This is the critical fix */
-  }
-  .card {
-    width: 100%; /* Card will fill the padded container */
-  }
-  .chevron {
-    display: block !important;
-  }
-}
-
-.card {
-  display: inline-block;
-  break-inside: avoid;
   width: 100%;
-  background-color: #FFFFFF;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  padding: 24px;
-  margin: 0 0 24px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
+/* ─── Section Header ─── */
+.sectionTitle {
+  font-family: 'MuseoModerno', serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: #f1f5f9;
+  text-align: left;
+  margin: 0 0 8px 0;
+  padding: 0;
+  letter-spacing: -0.01em;
+}
+
+.sectionSubtitle {
+  font-family: 'Lexend', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: #64748b;
+  margin: 0 0 32px 0;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Timeline Container ─── */
+.cardsContainer {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 0;
+}
+
+/* Vertical timeline beam */
+.cardsContainer::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(56, 189, 248, 0.3) 10%,
+    rgba(56, 189, 248, 0.15) 50%,
+    rgba(56, 189, 248, 0.3) 90%,
+    transparent
+  );
+}
+
+/* ═══ Timeline Card ═══ */
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0 0 0 32px;
+  margin: 0;
+  transition: none;
+  box-shadow: none;
+}
+
+/* Timeline node dot */
+.card::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.cardOpen::before {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+.card:hover::before {
+  border-color: rgba(56, 189, 248, 0.7);
+}
+
+/* ─── Card Inner Panel (visible on expand) ─── */
+.cardInner {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(100, 160, 220, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 8px 0 20px 0;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+  animation: panelSlideIn 0.3s ease-out;
+}
+
+@keyframes panelSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Card Header (always visible) ─── */
 .cardHeaderContainer {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  padding: 12px 0;
+  gap: 12px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.chevron {
-  font-size: 1.5rem;
-  transition: transform 0.3s;
-  display: none; /* Hidden on desktop */
-}
-
-.chevron.open {
-  transform: rotate(180deg);
-}
-
-.collapsibleSection {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.5s ease-in-out;
-}
-
-.cardOpen .collapsibleSection {
-  max-height: 1000px; /* Large enough to fit content */
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
-}
-
-.card:focus-within {
-  outline: 2px solid #2563EB;
+.cardHeaderContainer:hover .companyName {
+  color: #e2e8f0;
 }
 
 .cardHeader {
   display: flex;
   flex-direction: column;
-  margin-bottom: 12px;
-}
-
-/* allow titleGroup to expand so dateChip is right-aligned */
-.titleGroup {
-  flex: 1;
-}
-.titleGroup h3 {
-  font-size: 24px;
-  font-weight: 600;
-  color: #111827;
-  line-height: 28px;
   margin: 0;
-}
-
-.titleGroup p {
-  font-size: 16px;
-  font-weight: 400;
-  color: #4B5563;
-  margin: 4px 0 0 0;
-}
-
-.titleGroup span {
-  font-size: 14px;
-  font-style: italic;
-  color: #6B7280;
-  margin-top: 4px;
-  display: block;
-}
-
-/* Title row with date chip */
-.headerTopRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-.dateChip {
-  display: inline-flex;
-  align-items: center;
-  background-color: #F3F4F6;
-  color: #6B7280;
-  border-radius: 12px;
-  padding: 4px 8px;
-  font-size: 14px;
-}
-.dateChip i {
-  margin-right: 6px;
-  font-size: 16px;
+  flex: 1;
+  min-width: 0;
 }
 
 /* hide company logo */
 .cardHeader img { display: none; }
 
-/* tech icons list */
-.techIcons {
+.headerTopRow {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
   gap: 8px;
-  margin-top: 16px;
+  justify-content: space-between;
 }
-.techIcon {
-  font-size: 28px;
-  color: #6B7280;
+
+.titleGroup {
+  flex: 1;
+  min-width: 0;
 }
-.techPlaceholder {
-  font-size: 14px;
-  color: #6B7280;
-  padding: 4px 8px;
-  background: rgba(107,114,128,0.1);
+
+.companyName {
+  font-family: 'MuseoModerno', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #f1f5f9;
+  line-height: 1.3;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.titleGroup p {
+  font-size: 13px;
+  font-weight: 400;
+  color: #94a3b8;
+  margin: 2px 0 0 0;
+}
+
+.position {
+  font-size: 13px;
+  font-weight: 400;
+  color: #94a3b8;
+  margin: 1px 0 0 0;
+}
+
+.titleGroup span {
+  display: none;
+}
+
+/* Date chip — always visible, compact */
+.dateChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  background: none;
+  border: none;
+  color: #64748b;
+  border-radius: 0;
+  padding: 0;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.dateChip i {
+  display: none;
+}
+
+/* Chevron — always visible */
+.chevron {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+  color: #475569;
+  transition: transform 0.3s ease, color 0.3s ease;
+  flex-shrink: 0;
   border-radius: 4px;
 }
 
+.chevron.open {
+  transform: rotate(180deg);
+  color: #38bdf8;
+}
+
+.cardHeaderContainer:hover .chevron {
+  color: #94a3b8;
+}
+
+/* ─── Collapsible Section ─── */
+.collapsibleSection {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cardOpen .collapsibleSection {
+  max-height: 800px;
+}
+
+/* ─── Card Body (bullets) ─── */
 .cardBody {
   list-style: none;
   padding: 0;
   margin: 0;
-  width: 75%;
 }
 
 .listItem {
   display: flex;
   align-items: flex-start;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
+  padding: 4px 0;
 }
 
 .listItem:last-child {
@@ -187,13 +272,83 @@
 
 .bulletIcon {
   flex-shrink: 0;
+  margin-top: 4px;
 }
 
 .itemText {
   margin: 0;
-  margin-left: 8px;
-  font-size: 14px;
+  margin-left: 10px;
+  font-size: 13.5px;
   font-weight: 400;
-  color: #374151;
-  line-height: 20px;
+  color: #cbd5e1;
+  line-height: 21px;
+}
+
+/* ─── Tech Tags ─── */
+.techIcons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(100, 160, 220, 0.06);
+}
+
+.techIcon {
+  font-size: 18px;
+  color: #475569;
+  transition: color 0.2s ease;
+}
+
+.techIcon:hover {
+  color: #38bdf8;
+}
+
+.techPlaceholder {
+  font-size: 11px;
+  font-weight: 500;
+  color: #94a3b8;
+  padding: 2px 8px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.1);
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  transition: all 0.2s ease;
+}
+
+.techPlaceholder:hover {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 1023px) {
+  .container {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+  .sectionTitle {
+    font-size: 26px;
+  }
+  .companyName {
+    font-size: 15px;
+  }
+  .titleRow {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dateChip {
+    font-size: 11px;
+  }
+  .cardInner {
+    padding: 16px;
+  }
 }
