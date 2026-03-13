@@ -1,6 +1,5 @@
 import React from 'react';
 import styles from './ExperienceCarousel.module.css';
-import { colors, typography, radii, spacing } from './designTokens';
 
 interface CardHeaderProps {
   companyLogo: string;
@@ -19,47 +18,16 @@ const CardHeader: React.FC<CardHeaderProps> = ({
   dateRange,
   isOpen,
 }) => (
-    <div className={styles.cardHeader} tabIndex={0}>
-    <img
-      src={companyLogo}
-      alt={alt}
-      style={{
-        width: '40px',
-        height: '40px',
-        borderRadius: radii.sm,
-        marginRight: spacing.md,
-      }}
-    />
+  <div className={styles.cardHeader} tabIndex={0}>
+    <img src={companyLogo} alt={alt} />
     <div className={styles.headerTopRow}>
-      <div className={styles.titleGroup}>
-        <h3
-          style={{
-            fontFamily: typography.header.fontFamily,
-            fontSize: typography.header.fontSize,
-            fontWeight: typography.header.fontWeight,
-            color: colors.textPrimary,
-            lineHeight: typography.header.lineHeight,
-            margin: 0,
-          }}
-        >
-          {companyName}
-        </h3>
-        <p className={styles.position} style={{
-          fontSize: typography.subheader.fontSize,
-          fontWeight: typography.subheader.fontWeight,
-          color: colors.textSecondary,
-          margin: 0,
-          marginTop: '4px',
-        }}>
-          {position}
-        </p>
-      </div>
-      {isOpen && (
+      <div className={styles.titleRow}>
+        <h3 className={styles.companyName}>{companyName}</h3>
         <div className={styles.dateChip}>
-          <i className="fas fa-calendar-alt" aria-hidden="true" />
           <span>{dateRange}</span>
         </div>
-      )}
+      </div>
+      <p className={styles.position}>{position}</p>
     </div>
   </div>
 );
